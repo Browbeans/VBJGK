@@ -1,7 +1,12 @@
 import { keyframes } from '@emotion/react';
 import { Box, Button, Container, Typography } from '@mui/material';
+import { useState } from 'react';
 import falconStudioImage from '../assets/studio/falcon.jpg';
 import falconImage from '../assets/studio/falcon.webp';
+import backImage from '../assets/studio/back.jpg';
+import sideImage from '../assets/studio/side.jpg';
+import BookingModal from '../components/BookingModal';
+import InfoCard from '../components/InfoCard';
 import SiteFooter from '../components/SiteFooter';
 import SiteHeader from '../components/SiteHeader';
 
@@ -13,12 +18,19 @@ const rise = keyframes({
 const information = [
     { title: 'Öppettider', text: 'Öppettider fylls i här.' },
     { title: 'Priser', text: 'Priser och eventuella erbjudanden fylls i här.' },
-    { title: 'Bokning', text: 'Information om hur du bokar fylls i här.' },
+    { title: 'Bokning', text: 'Boka en tid i någon av våra simulatorer.', opensBooking: true },
     { title: 'Konferens', text: 'Information om konferens och grupper fylls i här.' },
     { title: 'Medlemskap', text: 'Information om medlemskap och villkor fylls i här.' },
 ];
 
+const galleryImages = [
+    { src: sideImage, alt: 'Spelare slår ett slag i en av studions simulatorer' },
+    { src: backImage, alt: 'Simulatorbås med Foresight-skärm och utslagsmatta' },
+];
+
 export default function StudioPage() {
+    const [bookingOpen, setBookingOpen] = useState(false);
+
     return (
         <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
             <SiteHeader />
@@ -80,12 +92,6 @@ export default function StudioPage() {
                                 Upptäck studion
                             </Button>
                         </Box>
-                        <Typography
-                            variant="caption"
-                            sx={{ display: 'block', mt: 6, color: 'grey.300', letterSpacing: '0.05em' }}
-                        >
-                            Bild på studion kommer här
-                        </Typography>
                     </Container>
                 </Box>
 
@@ -156,6 +162,33 @@ export default function StudioPage() {
 
                     <Box
                         component="section"
+                        aria-label="Bilder från studion"
+                        sx={{
+                            mt: { xs: 9, md: 14 },
+                            display: 'grid',
+                            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
+                            gap: 2,
+                        }}
+                    >
+                        {galleryImages.map((image) => (
+                            <Box
+                                key={image.src}
+                                component="img"
+                                src={image.src}
+                                alt={image.alt}
+                                loading="lazy"
+                                sx={{
+                                    display: 'block',
+                                    width: '100%',
+                                    aspectRatio: '3 / 4',
+                                    objectFit: 'cover',
+                                }}
+                            />
+                        ))}
+                    </Box>
+
+                    <Box
+                        component="section"
                         id="studio-info"
                         aria-labelledby="info-heading"
                         sx={{ mt: { xs: 9, md: 14 } }}
@@ -182,39 +215,24 @@ export default function StudioPage() {
                             }}
                         >
                             {information.map((item, index) => (
-                                <Box
-                                    component="section"
+                                <InfoCard
                                     key={item.title}
-                                    sx={{
-                                        bgcolor: 'background.paper',
-                                        border: 1,
-                                        borderColor: 'divider',
-                                        p: 3,
-                                        minHeight: 180,
-                                        transition: 'transform 200ms ease, border-color 200ms ease',
-                                        '&:hover': { transform: 'translateY(-4px)', borderColor: 'secondary.main' },
-                                        '@media (prefers-reduced-motion: reduce)': {
-                                            transition: 'none',
-                                            '&:hover': { transform: 'none' },
-                                        },
-                                    }}
-                                >
-                                    <Typography variant="overline" color="secondary.main" sx={{ fontWeight: 700 }}>
-                                        0{index + 1}
-                                    </Typography>
-                                    <Typography component="h3" variant="h5" sx={{ mt: 1, fontWeight: 700 }}>
-                                        {item.title}
-                                    </Typography>
-                                    <Typography color="text.secondary" sx={{ mt: 1.5 }}>
-                                        {item.text}
-                                    </Typography>
-                                </Box>
+                                    eyebrow={String(index + 1).padStart(2, '0')}
+                                    title={item.title}
+                                    text={item.text}
+                                    action={
+                                        item.opensBooking
+                                            ? { label: 'Boka tid', onClick: () => setBookingOpen(true), opensDialog: true }
+                                            : undefined
+                                    }
+                                />
                             ))}
                         </Box>
                     </Box>
                 </Container>
             </Box>
             <SiteFooter />
+            <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
         </Box>
     );
 }

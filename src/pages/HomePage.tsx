@@ -4,7 +4,6 @@ import courseImage from '../assets/HÅl 6.jpeg';
 import clubhouseImage from '../assets/Klubbhus.jpeg';
 import greenImage from '../assets/Green Hål 18.jpeg';
 import studioSellImage from '../assets/studio/studio-sell.jpg';
-import ImageSection from '../components/ImageSection';
 import SiteFooter from '../components/SiteFooter';
 import SiteHeader from '../components/SiteHeader';
 
@@ -122,7 +121,7 @@ function HomePage() {
                                     my: 2,
                                 }}
                             >
-                                02
+                                2
                             </Typography>
                             <Typography sx={{ zIndex: 1, fontWeight: 800, fontSize: { xs: '1.5rem', md: '2rem' } }}>
                                 Mer golf, året runt.
@@ -269,12 +268,6 @@ function HomePage() {
                         </Box>
                     </Box>
                 </Container>
-                <ImageSection
-                    image={greenImage}
-                    eyebrow="Tillsammans på banan"
-                    title="Vi ses på banan."
-                    description="Oavsett om du kommer för en runda, för att öva eller för att umgås är du välkommen till Vara-Bjertorp Golfklubb."
-                />
             </Box>
 
             <SiteFooter />
