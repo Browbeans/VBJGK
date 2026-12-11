@@ -83,13 +83,13 @@ export default function StudioPage() {
                                 Två simulatorer. En plats för träning, spel och gemenskap.
                             </Typography>
                             <Button
-                                href="#studio-info"
+                                onClick={() => setBookingOpen(true)}
                                 variant="contained"
                                 color="warning"
                                 size="large"
                                 sx={{ mt: 4, px: 3, py: 1.5 }}
                             >
-                                Upptäck studion
+                                Boka din tid nu
                             </Button>
                         </Box>
                     </Container>
