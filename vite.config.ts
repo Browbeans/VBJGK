@@ -4,6 +4,6 @@ import { defineConfig } from 'vite';
 // https://vite.dev/config/
 export default defineConfig({
     plugins: [react()],
-    // GitHub Pages serves the site from https://browbeans.github.io/VBJGK/
-    base: '/VBJGK/',
+    // Served from the root of the custom domain https://www.vbjgk.se/
+    base: '/',
 });
