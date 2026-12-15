@@ -126,19 +126,18 @@ export default function SiteHeader() {
                         spacing={3}
                         sx={{ display: { xs: 'none', md: 'flex' } }}
                     >
-                        <Link component={RouterLink} to="/" color="text.primary" underline="hover">
+                        <Link component={RouterLink} to="/" color="text.primary" underline="none" sx={{ fontWeight: 700 }}>
                             Startsida
                         </Link>
-                        <Link component={RouterLink} to="/studio" color="text.primary" underline="hover">
+                        <Link
+                            component={RouterLink}
+                            to="/studio"
+                            color="text.primary"
+                            underline="none"
+                            sx={{ fontWeight: 700 }}
+                        >
                             Studio
                         </Link>
-                        <Typography
-                            variant="body2"
-                            color="text.secondary"
-                            sx={{ display: { xs: 'none', md: 'block' } }}
-                        >
-                            Vara-Bjertorp Golfklubb
-                        </Typography>
                     </Stack>
                     {!isDesktop && <MobileMenu />}
                 </Stack>

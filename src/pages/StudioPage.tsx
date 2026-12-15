@@ -6,6 +6,7 @@ import falconImage from '../assets/studio/falcon.webp';
 import backImage from '../assets/studio/back.jpg';
 import sideImage from '../assets/studio/side.jpg';
 import BookingModal from '../components/BookingModal';
+import HeroWatermark from '../components/HeroWatermark';
 import InfoCard from '../components/InfoCard';
 import SiteFooter from '../components/SiteFooter';
 import SiteHeader from '../components/SiteHeader';
@@ -17,10 +18,41 @@ const rise = keyframes({
 
 const information = [
     { title: 'Öppettider', text: 'Öppettider fylls i här.' },
-    { title: 'Priser', text: 'Priser och eventuella erbjudanden fylls i här.' },
     { title: 'Bokning', text: 'Boka en tid i någon av våra simulatorer.', opensBooking: true },
     { title: 'Konferens', text: 'Information om konferens och grupper fylls i här.' },
-    { title: 'Medlemskap', text: 'Information om medlemskap och villkor fylls i här.' },
+    {
+        title: 'Medlemskap',
+        text: (
+            <>
+                <Box component="ul" sx={{ m: 0, pl: 2.5, '& li + li': { mt: 1 } }}>
+                    <li>
+                        <strong>1 000 kr</strong> – Seniorpass för aktiv fullvärdig medlem; fritt spel till 31/12-2027.
+                    </li>
+                    <li>
+                        <strong>800 kr</strong> – Juniorpass för aktiv fullvärdig medlem; fritt spel till 31/12-2027.
+                    </li>
+                    <li>
+                        <strong>2 500 kr/år</strong> – För icke fullvärdig/ej aktiv medlem, medlem i annan klubb eller
+                        icke-golfare.
+                    </li>
+                    <li>
+                        <strong>250 kr/timme</strong> – Vardagar dagtid; bokning och betalning i Sweetspot.
+                    </li>
+                    <li>
+                        <strong>300 kr/timme</strong> – Kvällar och helger; bokning och betalning i Sweetspot.
+                    </li>
+                    <li>
+                        <strong>100 kr/timme</strong> – Icke-medlem som spelar med bokande medlem; betalas via Swish på
+                        plats.
+                    </li>
+                </Box>
+                <Typography component="p" sx={{ mt: 1.5, mb: 0 }}>
+                    Medlemspassen gäller till 31/12-2027 oavsett köpdag. Aktiva fullvärdiga medlemmar kan boka en gång
+                    per dag och ha högst två kommande bokningar.
+                </Typography>
+            </>
+        ),
+    },
 ];
 
 const galleryImages = [
@@ -57,6 +89,7 @@ export default function StudioPage() {
                                 'linear-gradient(110deg, rgba(24, 27, 25, 0.96), rgba(37, 41, 39, 0.7)), repeating-linear-gradient(90deg, transparent 0, transparent 95px, rgba(255, 255, 255, 0.08) 96px)',
                         }}
                     />
+                    <HeroWatermark />
                     <Container maxWidth="xl" sx={{ position: 'relative', py: { xs: 7, md: 10 } }}>
                         <Box
                             sx={{
@@ -160,33 +193,37 @@ export default function StudioPage() {
                         </Box>
                     </Box>
 
-                    <Box
-                        component="section"
-                        aria-label="Bilder från studion"
-                        sx={{
-                            mt: { xs: 9, md: 14 },
-                            display: 'grid',
-                            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
-                            gap: 2,
-                        }}
-                    >
-                        {galleryImages.map((image) => (
-                            <Box
-                                key={image.src}
-                                component="img"
-                                src={image.src}
-                                alt={image.alt}
-                                loading="lazy"
-                                sx={{
-                                    display: 'block',
-                                    width: '100%',
-                                    aspectRatio: '3 / 4',
-                                    objectFit: 'cover',
-                                }}
-                            />
-                        ))}
-                    </Box>
+                </Container>
 
+                <Box
+                    component="section"
+                    aria-label="Bilder från studion"
+                    sx={{
+                        display: 'grid',
+                        gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
+                        gap: 2,
+                    }}
+                >
+                    {galleryImages.map((image) => (
+                        <Box
+                            key={image.src}
+                            component="img"
+                            src={image.src}
+                            alt={image.alt}
+                            loading="lazy"
+                            sx={{
+                                display: 'block',
+                                width: '100%',
+                                height: { xs: '75svh', md: '90svh' },
+                                minHeight: 400,
+                                maxHeight: 1000,
+                                objectFit: 'cover',
+                            }}
+                        />
+                    ))}
+                </Box>
+
+                <Container maxWidth="xl" sx={{ pb: { xs: 8, md: 12 } }}>
                     <Box
                         component="section"
                         id="studio-info"
