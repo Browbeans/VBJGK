@@ -3,7 +3,10 @@ import { Link as RouterLink } from 'react-router';
 import courseImage from '../assets/HÅl 6.jpeg';
 import clubhouseImage from '../assets/Klubbhus.jpeg';
 import greenImage from '../assets/Green Hål 18.jpeg';
+import onteeAward from '../assets/awards/Ontee (1).png';
+import golfamoreAward from '../assets/awards/golfamore.png';
 import studioSellImage from '../assets/studio/studio-sell.jpg';
+import HeroWatermark from '../components/HeroWatermark';
 import SiteFooter from '../components/SiteFooter';
 import SiteHeader from '../components/SiteHeader';
 
@@ -23,11 +26,14 @@ function HomePage() {
                         minHeight: { md: 'calc(100svh - 75px)' },
                         display: 'flex',
                         alignItems: 'center',
+                        position: 'relative',
                     }}
                 >
+                    {/* <HeroWatermark /> */}
                     <Container
                         maxWidth="xl"
                         sx={{
+                            position: 'relative',
                             display: 'grid',
                             gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
                             alignItems: 'center',
@@ -158,15 +164,20 @@ function HomePage() {
                             <Typography sx={{ mt: 3, maxWidth: 380, color: 'grey.300' }}>
                                 För rundorna, samtalen och stunderna däremellan. Välkommen till VBJGK.
                             </Typography>
-                            <Button
-                                variant="contained"
-                                color="secondary"
-                                href="#club-heading"
-                                size="large"
-                                sx={{ mt: 4, px: 3, py: 1.5 }}
-                            >
-                                Upptäck klubben
-                            </Button>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mt: 4 }}>
+                                <Box
+                                    component="img"
+                                    src={onteeAward}
+                                    alt="OnTee: Nominerad till Sveriges bästa golfställplats 2026"
+                                    sx={{ width: { xs: 100, sm: 130 }, height: { xs: 100, sm: 130 }, objectFit: 'contain' }}
+                                />
+                                <Box
+                                    component="img"
+                                    src={golfamoreAward}
+                                    alt="Golfamore Best Course 2025, andraplats"
+                                    sx={{ width: { xs: 96, sm: 120 }, height: { xs: 96, sm: 120 }, objectFit: 'contain' }}
+                                />
+                            </Box>
                         </Box>
                         <Box
                             sx={{
