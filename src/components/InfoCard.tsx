@@ -55,6 +55,7 @@ const Text = styled('div')(({ theme }) => ({
 const ExpandButton = styled(ButtonBase)(({ theme }) => ({
     position: 'relative',
     zIndex: 1,
+    display: 'flex',
     marginTop: theme.spacing(1),
     color: theme.palette.secondary.main,
     fontSize: '0.875rem',

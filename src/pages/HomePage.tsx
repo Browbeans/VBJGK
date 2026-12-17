@@ -3,19 +3,82 @@ import { Link as RouterLink } from 'react-router';
 import courseImage from '../assets/HÅl 6.jpeg';
 import clubhouseImage from '../assets/Klubbhus.jpeg';
 import greenImage from '../assets/Green Hål 18.jpeg';
-import onteeAward from '../assets/awards/Ontee (1).png';
-import golfamoreAward from '../assets/awards/golfamore.png';
-import studioSellImage from '../assets/studio/studio-sell.jpg';
+import logoWhite from '../assets/logo-white.png';
+import welcomeImage from '../assets/Hål 6 (2).jpeg';
+import studioSellImage from '../assets/studio/main.jpg';
 import HeroWatermark from '../components/HeroWatermark';
 import SiteFooter from '../components/SiteFooter';
 import SiteHeader from '../components/SiteHeader';
 
 function HomePage() {
     return (
-        <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-            <SiteHeader />
+        <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+            <SiteHeader overlay />
 
             <Box component="main" sx={{ flexGrow: 1 }}>
+                <Box
+                    component="section"
+                    aria-labelledby="welcome-heading"
+                    sx={{
+                        bgcolor: 'primary.dark',
+                        color: 'primary.contrastText',
+                        minHeight: { xs: '90svh', md: '100svh' },
+                        position: 'relative',
+                        overflow: 'hidden',
+                        display: 'flex',
+                        alignItems: 'center',
+                    }}
+                >
+                    <Box
+                        aria-hidden="true"
+                        sx={{
+                            position: 'absolute',
+                            inset: 0,
+                            background: `linear-gradient(rgba(12, 14, 13, 0.6), rgba(12, 14, 13, 0.6)), url("${welcomeImage}") center / cover no-repeat`,
+                        }}
+                    />
+                    <Container
+                        maxWidth="xl"
+                        sx={{
+                            position: 'relative',
+                            alignSelf: 'stretch',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            pt: { xs: 15, md: 16 },
+                            pb: { xs: 6, md: 9 },
+                        }}
+                    >
+                        <Box sx={{ flexGrow: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <Box
+                                component="img"
+                                src={logoWhite}
+                                alt=""
+                                sx={{ display: 'block', width: { xs: 150, md: 220 }, height: 'auto' }}
+                            />
+                        </Box>
+                        <Typography
+                            variant="overline"
+                            sx={{ display: 'block', mt: 4, fontWeight: 700, letterSpacing: '0.16em' }}
+                        >
+                            Välkommen till
+                        </Typography>
+                        <Typography
+                            id="welcome-heading"
+                            component="h1"
+                            variant="h1"
+                            sx={{
+                                mt: 1,
+                                maxWidth: 1000,
+                                fontSize: { xs: 'clamp(3rem, 12vw, 4.5rem)', md: 'clamp(4.5rem, 7vw, 8rem)' },
+                                lineHeight: 0.98,
+                                letterSpacing: '-0.055em',
+                            }}
+                        >
+                            Vara-Bjertorp Golfklubb
+                        </Typography>
+                    </Container>
+                </Box>
+
                 <Box
                     component="section"
                     aria-labelledby="studio-promo-heading"
@@ -23,7 +86,6 @@ function HomePage() {
                         bgcolor: 'primary.dark',
                         color: 'primary.contrastText',
                         overflow: 'hidden',
-                        minHeight: { md: 'calc(100svh - 75px)' },
                         display: 'flex',
                         alignItems: 'center',
                         position: 'relative',
@@ -38,7 +100,7 @@ function HomePage() {
                             gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
                             alignItems: 'center',
                             gap: { xs: 5, md: 6 },
-                            py: { xs: 6, md: 8 },
+                            py: { xs: 8, md: 12 },
                         }}
                     >
                         <Box>
@@ -51,7 +113,7 @@ function HomePage() {
                             </Typography>
                             <Typography
                                 id="studio-promo-heading"
-                                component="h1"
+                                component="h2"
                                 variant="h1"
                                 sx={{
                                     mt: 2,
@@ -164,20 +226,6 @@ function HomePage() {
                             <Typography sx={{ mt: 3, maxWidth: 380, color: 'grey.300' }}>
                                 För rundorna, samtalen och stunderna däremellan. Välkommen till VBJGK.
                             </Typography>
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mt: 4 }}>
-                                <Box
-                                    component="img"
-                                    src={onteeAward}
-                                    alt="OnTee: Nominerad till Sveriges bästa golfställplats 2026"
-                                    sx={{ width: { xs: 100, sm: 130 }, height: { xs: 100, sm: 130 }, objectFit: 'contain' }}
-                                />
-                                <Box
-                                    component="img"
-                                    src={golfamoreAward}
-                                    alt="Golfamore Best Course 2025, andraplats"
-                                    sx={{ width: { xs: 96, sm: 120 }, height: { xs: 96, sm: 120 }, objectFit: 'contain' }}
-                                />
-                            </Box>
                         </Box>
                         <Box
                             sx={{
@@ -219,11 +267,20 @@ function HomePage() {
                         </Box>
                     </Box>
                 </Container>
-                <Container maxWidth="xl" sx={{ pt: { xs: 8, md: 12 } }}>
-                    <Box component="section" aria-labelledby="club-heading" sx={{ pb: { xs: 8, md: 12 } }}>
+                <Box
+                    component="section"
+                    aria-labelledby="club-heading"
+                    sx={{
+                        bgcolor: 'primary.main',
+                        color: 'primary.contrastText',
+                        mt: { xs: 3, md: 5 },
+                        py: { xs: 8, md: 12 },
+                    }}
+                >
+                    <Container maxWidth="xl">
                         <Typography
                             variant="overline"
-                            color="secondary.main"
+                            color="warning.main"
                             sx={{ fontWeight: 700, letterSpacing: '0.14em' }}
                         >
                             Hos oss
@@ -255,7 +312,7 @@ function HomePage() {
                                 <Typography component="h3" variant="h5" sx={{ mt: 2, fontWeight: 700 }}>
                                     Tid för golf
                                 </Typography>
-                                <Typography color="text.secondary" sx={{ mt: 1, maxWidth: 500 }}>
+                                <Typography color="grey.300" sx={{ mt: 1, maxWidth: 500 }}>
                                     En runda med vänner, tid att öva eller bara en stund i det gröna – varje besök är
                                     ditt eget.
                                 </Typography>
@@ -271,14 +328,14 @@ function HomePage() {
                                 <Typography component="h3" variant="h5" sx={{ mt: 2, fontWeight: 700 }}>
                                     Gemenskap på klubben
                                 </Typography>
-                                <Typography color="text.secondary" sx={{ mt: 1, maxWidth: 500 }}>
+                                <Typography color="grey.300" sx={{ mt: 1, maxWidth: 500 }}>
                                     Golf handlar om mer än slag och score. Här finns också plats för samtal och
                                     gemenskap före och efter rundan.
                                 </Typography>
                             </Box>
                         </Box>
-                    </Box>
-                </Container>
+                    </Container>
+                </Box>
             </Box>
 
             <SiteFooter />
