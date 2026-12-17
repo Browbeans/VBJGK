@@ -3,10 +3,10 @@ import { Box, Button, Container, Typography } from '@mui/material';
 import { useState } from 'react';
 import falconStudioImage from '../assets/studio/falcon.jpg';
 import falconImage from '../assets/studio/falcon.webp';
-import backImage from '../assets/studio/back.jpg';
+import heroImage from '../assets/studio/main.jpg';
+import sim1Image from '../assets/studio/sim1.jpg';
 import sideImage from '../assets/studio/side.jpg';
 import BookingModal from '../components/BookingModal';
-import HeroWatermark from '../components/HeroWatermark';
 import InfoCard from '../components/InfoCard';
 import SiteFooter from '../components/SiteFooter';
 import SiteHeader from '../components/SiteHeader';
@@ -17,9 +17,15 @@ const rise = keyframes({
 });
 
 const information = [
-    { title: 'Öppettider', text: 'Öppettider fylls i här.' },
     { title: 'Bokning', text: 'Boka en tid i någon av våra simulatorer.', opensBooking: true },
-    { title: 'Konferens', text: 'Information om konferens och grupper fylls i här.' },
+    {
+        title: 'Konferens',
+        text: 'Samla teamet eller föreningen i vår golfstudio. Med två simulatorer, lounge och pentry passar den för konferenser och kick-offs. Hör av dig så skräddarsyr vi ett upplägg.',
+        mailto: {
+            address: 'info@vara-bjertorpgk.se',
+            subject: 'Förfrågan om konferens i golfstudion',
+        },
+    },
     {
         title: 'Medlemskap',
         text: (
@@ -57,15 +63,15 @@ const information = [
 
 const galleryImages = [
     { src: sideImage, alt: 'Spelare slår ett slag i en av studions simulatorer' },
-    { src: backImage, alt: 'Simulatorbås med Foresight-skärm och utslagsmatta' },
+    { src: sim1Image, alt: 'Simulatorbås med Foresight-skärm och utslagsmatta' },
 ];
 
 export default function StudioPage() {
     const [bookingOpen, setBookingOpen] = useState(false);
 
     return (
-        <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-            <SiteHeader />
+        <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+            <SiteHeader overlay />
             <Box component="main" sx={{ flexGrow: 1 }}>
                 <Box
                     component="section"
@@ -73,7 +79,7 @@ export default function StudioPage() {
                     sx={{
                         bgcolor: 'primary.dark',
                         color: 'primary.contrastText',
-                        minHeight: { xs: '72svh', md: 'calc(100svh - 75px)' },
+                        minHeight: { xs: '80svh', md: '100svh' },
                         position: 'relative',
                         overflow: 'hidden',
                         display: 'flex',
@@ -85,11 +91,9 @@ export default function StudioPage() {
                         sx={{
                             position: 'absolute',
                             inset: 0,
-                            background:
-                                'linear-gradient(110deg, rgba(24, 27, 25, 0.96), rgba(37, 41, 39, 0.7)), repeating-linear-gradient(90deg, transparent 0, transparent 95px, rgba(255, 255, 255, 0.08) 96px)',
+                            background: `linear-gradient(rgba(12, 14, 13, 0.7), rgba(12, 14, 13, 0.7)), url(${heroImage}) center / cover no-repeat`,
                         }}
                     />
-                    <HeroWatermark />
                     <Container maxWidth="xl" sx={{ position: 'relative', py: { xs: 7, md: 10 } }}>
                         <Box
                             sx={{
@@ -260,7 +264,14 @@ export default function StudioPage() {
                                     action={
                                         item.opensBooking
                                             ? { label: 'Boka tid', onClick: () => setBookingOpen(true), opensDialog: true }
-                                            : undefined
+                                            : item.mailto
+                                              ? {
+                                                    label: 'Skicka förfrågan',
+                                                    onClick: () => {
+                                                        window.location.href = `mailto:${item.mailto.address}?subject=${encodeURIComponent(item.mailto.subject)}`;
+                                                    },
+                                                }
+                                              : undefined
                                     }
                                 />
                             ))}

@@ -16,7 +16,7 @@ import {
 import { useTheme } from '@mui/material/styles';
 import { Link as RouterLink } from 'react-router';
 
-function MobileMenu() {
+function MobileMenu({ overlay }: { overlay: boolean }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
@@ -28,6 +28,7 @@ function MobileMenu() {
                 aria-expanded={menuOpen}
                 aria-controls={menuOpen ? 'mobile-menu' : undefined}
                 onClick={() => setMenuOpen(true)}
+                color={overlay ? 'inherit' : 'default'}
             >
                 <SvgIcon aria-hidden="true">
                     <path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" />
@@ -91,19 +92,40 @@ function MobileMenu() {
     );
 }
 
-export default function SiteHeader() {
+interface SiteHeaderProps {
+    // Transparent header with light text, meant to sit on top of a dark hero image
+    overlay?: boolean;
+}
+
+export default function SiteHeader({ overlay = false }: SiteHeaderProps) {
     const theme = useTheme();
     const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
+    const textColor = overlay ? 'common.white' : 'text.primary';
 
     return (
-        <Box component="header" sx={{ borderBottom: 1, borderColor: 'divider', bgcolor: 'background.default' }}>
+        <Box
+            component="header"
+            sx={
+                overlay
+                    ? {
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          zIndex: 10,
+                          color: 'common.white',
+                          borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
+                      }
+                    : { borderBottom: 1, borderColor: 'divider', bgcolor: 'background.default' }
+            }
+        >
             <Container maxWidth="xl">
                 <Stack direction="row" alignItems="center" justifyContent="space-between" gap={2} sx={{ py: 2 }}>
                     <Link
                         component={RouterLink}
                         to="/"
                         aria-label="VBJGK startsida"
-                        color="text.primary"
+                        color={textColor}
                         underline="none"
                         sx={{
                             fontWeight: 900,
@@ -113,7 +135,7 @@ export default function SiteHeader() {
                     >
                         <Box component="span">
                             VBJGK
-                            <Box component="span" sx={{ color: 'secondary.main' }}>
+                            <Box component="span" sx={{ color: overlay ? 'common.white' : 'secondary.main' }}>
                                 .
                             </Box>
                         </Box>
@@ -126,20 +148,20 @@ export default function SiteHeader() {
                         spacing={3}
                         sx={{ display: { xs: 'none', md: 'flex' } }}
                     >
-                        <Link component={RouterLink} to="/" color="text.primary" underline="none" sx={{ fontWeight: 700 }}>
+                        <Link component={RouterLink} to="/" color={textColor} underline="none" sx={{ fontWeight: 700 }}>
                             Startsida
                         </Link>
                         <Link
                             component={RouterLink}
                             to="/studio"
-                            color="text.primary"
+                            color={textColor}
                             underline="none"
                             sx={{ fontWeight: 700 }}
                         >
                             Studio
                         </Link>
                     </Stack>
-                    {!isDesktop && <MobileMenu />}
+                    {!isDesktop && <MobileMenu overlay={overlay} />}
                 </Stack>
             </Container>
         </Box>
