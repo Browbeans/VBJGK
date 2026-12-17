@@ -6,7 +6,6 @@ import greenImage from '../assets/Green Hål 18.jpeg';
 import logoWhite from '../assets/logo-white.png';
 import welcomeImage from '../assets/Hål 6 (2).jpeg';
 import studioSellImage from '../assets/studio/main.jpg';
-import HeroWatermark from '../components/HeroWatermark';
 import SiteFooter from '../components/SiteFooter';
 import SiteHeader from '../components/SiteHeader';
 
@@ -91,7 +90,6 @@ function HomePage() {
                         position: 'relative',
                     }}
                 >
-                    {/* <HeroWatermark /> */}
                     <Container
                         maxWidth="xl"
                         sx={{
